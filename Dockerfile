@@ -1,4 +1,4 @@
-FROM        registry.access.redhat.com/ubi10/python-314-minimal:10.3-1797494977@sha256:2cbf5dc78289094e982ed9acd10cf1739bc09681816843246d2e04a43a9328e8 AS builder
+FROM        registry.access.redhat.com/ubi10/python-314-minimal:10.3-1797827322@sha256:a855d75519bd86810b7ae14b12002388e300c14902a9355cac77dacfbd9635b7 AS builder
 COPY        --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /bin/uv
 ENV         UV_PROJECT_ENVIRONMENT=$APP_ROOT \
             UV_COMPILE_BYTECODE=true \
@@ -8,7 +8,7 @@ RUN         uv lock --locked
 COPY        ghmirror ./ghmirror
 RUN         uv sync --frozen --no-group dev
 
-FROM        registry.access.redhat.com/ubi10/python-314-minimal:10.3-1797494977@sha256:2cbf5dc78289094e982ed9acd10cf1739bc09681816843246d2e04a43a9328e8 AS prod
+FROM        registry.access.redhat.com/ubi10/python-314-minimal:10.3-1797827322@sha256:a855d75519bd86810b7ae14b12002388e300c14902a9355cac77dacfbd9635b7 AS prod
 USER        0
 RUN         microdnf upgrade -y && \
             microdnf clean all
